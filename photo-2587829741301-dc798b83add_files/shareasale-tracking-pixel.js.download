@@ -1,0 +1,279 @@
+ (function (window) {
+
+    // declare
+    var sasTracking = {
+
+        tv : {
+            merchantid : null,
+            masterTagId : null,
+            scid : null, 
+            xt : null,
+            xtv : null,
+            cd : null,
+            shop : null
+          },
+
+          eventDocument : null,
+
+          customerData : null,
+
+
+        pixelVersion : function( strVersion = 'shopify_app_custom_pixel_1.1') {  return strVersion;  },
+
+        checkOutCompleted : function( event , customer_data ){
+           
+            const sas_m_awin_cookie = this.shareasaleGetCookie("sas_m_awin"),
+            shareasaleChannel = this.shareasaleGetCookie("source"),
+            sas_sscid = sas_m_awin_cookie ? JSON.parse(sas_m_awin_cookie).clickId : null;
+
+            try {
+
+                this.eventDocument = event.context.document;
+                this.customerData = customer_data ? customer_data : null;
+
+                if (! sas_m_awin_cookie && ! event.data.checkout.discountApplications.length) {
+
+                    console.log('No SSCID located and no coupon used. Appending basic pixel');
+                    this.appendBasicPixel( event.data.checkout , sas_sscid, shareasaleChannel);
+
+                  }  else {
+
+                    this.shareasaleRun( event.data.checkout , sas_sscid, shareasaleChannel)
+                  }
+
+            } catch ( err ) {
+
+                this.appendBasicPixel( event.data.checkout , sas_sscid, shareasaleChannel);
+
+            }
+
+            // set new customer cookie on first thank you page view
+            this.shareasaleSetCookie('_sas_nc', '1');
+
+            return;
+        },     
+        
+        shareasaleSetCookie : function (sName, sValue, iTimestamp) {
+            // calculate expiry
+            var oDate = new Date();
+            oDate.setTime(oDate.getTime() + 365 * 24 * 60 * 60 * 1000);
+        
+            if (iTimestamp) {
+                oDate.setTime(iTimestamp * 1000);
+            }
+        
+            var sExpires = '; expires=' + oDate.toGMTString();
+        
+            document.cookie = sName + '=' + sValue + sExpires + '; path=/;domain=' + window.location.hostname;
+        },
+
+        shareasaleGetCookie : function ( cname ) {
+            var name = cname + "=";
+            var decodedCookie = decodeURIComponent(document.cookie);
+            var ca = decodedCookie.split(";");
+            for (var i = 0; i < ca.length; i++) {
+              var c = ca[i];
+              while (c.charAt(0) == " ") {
+                c = c.substring(1);
+              }
+              if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+              }
+            }
+            return "";
+        },
+
+        newCustomerCheck : function () {
+
+            let stcReturn = {
+                blnCustomerData : false,
+                blnNewCustomer : false
+            };
+
+            try {
+
+                if ( this.customerData && 
+                    this.customerData.ordersCount !== null && 
+                    this.customerData.ordersCount <= 1 
+                ) {
+                    stcReturn.blnCustomerData = true;
+                    stcReturn.blnNewCustomer = true;
+                }
+
+            } catch ( err ) {  }            
+
+            return stcReturn;
+
+        },
+
+        getNewCustomerByCookie : function () {
+            var ncCookie = this.shareasaleGetCookie('_sas_nc');
+            return ncCookie ? 0 : 1;
+        },
+
+        shareasaleRun : function ( order, sas_sscid, sasChannel) {
+
+            var orderWithCustomer = order;
+            
+            var stcNewCheck = this.newCustomerCheck();
+
+            // if new customer data avail, and is new customer
+            if ( stcNewCheck.blnCustomerData && stcNewCheck.blnNewCustomer ) {
+                orderWithCustomer.sas_newcustomer = 1;
+            } else {
+                // Use cookie-based detection
+                orderWithCustomer.sas_newcustomer = this.getNewCustomerByCookie();
+            }
+
+            this.createShareasalePixelURL(orderWithCustomer, sas_sscid, sasChannel);
+
+        },
+
+        appendBasicPixel : function ( order, sas_sscid, sasChannel ) {
+            const shareasaleBasicPixel = new Image();
+            shareasaleBasicPixel.setAttribute('data-hj-suppress', '');
+            shareasaleBasicPixel.src = this.createShareasalePixelURL( order, sas_sscid, sasChannel, false , "shopify_app_custom_pixel_1.0_fallback" );
+            document.body.appendChild(shareasaleBasicPixel);
+            
+          },
+
+        /**
+         * Builds pixel URL for both advanced pixel and basic fallback pixel
+         * @param {object} order Order data to build pixel with: https://shopify.dev/docs/api/web-pixels-api/standard-events/checkout_completed
+         * @returns string
+         */
+        createShareasalePixelURL : function (order, sas_sscid, sasChannel, fireBeacon = true, version) {
+
+            if ( ! version ) {
+                version = this.pixelVersion();
+            }
+            
+            var sas_merchantID = this.tv.merchantid,
+            sas_currency = order.currencyCode,
+            sas_skulist = [],
+            sas_pricelist = [],
+            sas_quantitylist = [],
+            sas_couponCodes = [],
+            sas_subtotal = this.getOrderTotal(order) || parseFloat(order.subtotalPrice.amount);
+
+            // List of Coupoon Codes
+            order.discountApplications.map((x) => { sas_couponCodes.push(x.title); });
+             
+            var sas_orderName = order.order.id;
+            //sas_newcustomer = order.customer.numberOfOrders  <= 1 ? 1 : 0; sas_newcustomer
+
+            var sas_newcustomer = order.sas_newcustomer ? order.sas_newcustomer : '';   
+
+            order.lineItems.map((x) => {
+                sas_quantitylist.push(x.quantity);
+                sas_skulist.push(x.variant.sku);
+                var discountAmount = 0;
+                if ( x.discountAllocations ) {
+                    x.discountAllocations.map((x) => { discountAmount = discountAmount + x.amount.amount});
+                }                
+                sas_pricelist.push((x.variant.price.amount - discountAmount).toFixed(2));
+                
+            });
+            var shareasalePixelURL = `https://shareasale.com/sale.cfm?transtype=sale&merchantID=${sas_merchantID}&amid=${this.tv.masterTagId}&amount=${sas_subtotal}&tracking=${sas_orderName}&currency=${sas_currency}&newcustomer=${sas_newcustomer}&skulist=${sas_skulist}&pricelist=${sas_pricelist}&quantitylist=${sas_quantitylist}&couponcode=${sas_couponCodes}&v=${version}`;
+            if (sas_sscid) {
+                shareasalePixelURL += `&sscid=${sas_sscid}&sscidmode=6`;
+            }
+            // Append additional settings. Because booleans and null types will be addded to
+            // the pixel as strings, check against these as well
+            if ( this.tv.scid && this.tv.scid !== "null") {
+                shareasalePixelURL += `&storeID=${this.tv.scid}`;
+            }
+            if (
+                this.tv.xtv &&
+                this.tv.xtv !== "null" &&
+                this.tv.xt !== "disabled"
+            ) {
+            if (this.tv.xt  === "static") {
+                shareasalePixelURL += `&xtype=${this.tv.xtv}`;
+            } else if (this.tv.xt  === "dynamic") {
+                shareasalePixelURL += `&xtype=${window[this.tv.xtv]}`;
+            }
+            }
+            if (
+                sasChannel &&
+                this.tv.cd &&
+                this.tv.cd !== "false"
+            ) {
+            if (
+                !sasChannel.match(/sas|shareasale/gi) &&
+                !sasChannel.match(/ppc|display|google|adwords|googleads/gi)
+            ) {
+                shareasalePixelURL += `&autovoid=1&channel=${sasChannel}`;
+            } else {
+                shareasalePixelURL += `&autovoid=0&channel=${sasChannel}`;
+            }
+            }
+            // Below adds a conversion script that allows easy use of the Master Tag plugins
+            // by creating the AWIN sale object
+            if (this.tv.masterTagId !== "19038" &&  order.order.id ) {
+                const shareasaleConversionScript = document.createElement("script");
+                shareasaleConversionScript.innerHTML = `
+                var AWIN = AWIN || {};
+                AWIN.Tracking = AWIN.Tracking || {};
+                AWIN.Tracking.Sale = AWIN.Tracking.Sale || {};
+                AWIN.Tracking.Sale.amount = AWIN.Tracking.Sale.amount || '${sas_subtotal}';
+                AWIN.Tracking.Sale.channel = AWIN.Tracking.Sale.channel || '${sasChannel}';
+                AWIN.Tracking.Sale.orderRef = AWIN.Tracking.Sale.orderRef || '${sas_orderName}';
+                AWIN.Tracking.Sale.voucher = AWIN.Tracking.Sale.voucher || '${sas_couponCodes}';
+                AWIN.Tracking.Sale.currency = AWIN.Tracking.Sale.currency || '${sas_currency}'`;
+                document.body.appendChild(shareasaleConversionScript);
+            }
+
+            if ( fireBeacon ){
+
+                navigator.sendBeacon( shareasalePixelURL );
+
+            }
+            
+            return shareasalePixelURL;
+        }, 
+
+        fireShareasaleBeacon : function ( order, sas_sscid, sasChannel ) {
+            if (document.visibilityState === "hidden") {
+              navigator.sendBeacon(
+                this.createShareasalePixelURL(order, sas_sscid, sasChannel)
+              );
+            }
+        },
+
+        getOrderTotal : function ( odr ) {
+
+            try {
+
+                var odrTotal = odr.totalPrice.amount;
+                var taxAmount = odr?.totalTax?.amount ? odr.totalTax.amount : 0;
+                var shippingAmount = odr?.shippingLine?.price?.amount ? odr.shippingLine.price.amount : 0;
+
+                return ( odrTotal - taxAmount - shippingAmount).toFixed(2);
+
+            } catch ( err ) {
+
+                return null;
+
+            }
+                        
+        }
+
+
+    };
+
+    // Initi with tracking params
+    sasTracking.init = function ( tp ) {
+
+        Object.keys(tp).forEach((key, index) => { this.tv[key] = tp[key] });
+        return this;
+    };
+
+    // define your namespace myApp
+    window.sasTracking = sasTracking;
+
+})(window);
+
+
+
+   

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- saved from url=(0215)https://www.gravastar.com/web-pixels@35cd4f5bw0d2661aepb51891f7m2aaa4eaf/custom/web-pixel-98271477@1/sandbox/modern/products/mercury-k1-gradient-black?srsltid=AY6E962dhLJORJXOZUDyYPxVzR_4ZLGwYWg6zUvQL1e_kJq0C1PMH9_O -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Mercury K1 Gaming Keyboard - Gradient Black | 75% Mechanical Keyboard</title>
+    <script src="./s35cd4f5bw0d2661aepb51891f7m2aaa4eafm.js.download"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+const script = document.createElement('script');
+  script.setAttribute('src', 'https://tracking.upfluence.co/js/v1/init-736ee84e-dd83-4efa-9d14-cdb0119e0086.js');
+  script.setAttribute('async','');
+  document.head.appendChild(script);
+ 
+  analytics.subscribe('checkout_completed', (event) => {
+    let items = [];
+    const checkout = event?.data.checkout;
+    checkout.lineItems.forEach(function (lineItem ) {
+      if (Object.hasOwn(lineItem, 'finalLinePrice')) {
+        items.push({name: lineItem.title, amount: lineItem.finalLinePrice.amount, currency: lineItem.finalLinePrice.currencyCode})
+        return;
+      }
+
+      console.error(
+        "Upfluence could not find item finalLinePrice, " +
+        "update to checkout extensibility ",
+        "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-extensibility"
+      );
+      items.push(
+        {
+          name: lineItem.title,
+          amount: lineItem.variant.price.amount.amount - lineItem.discountAllocations.amount.amount,
+          currency: lineItem.variant.price.currencyCode,
+        },
+      );
+    });
+ 
+    const customer = event?.data.checkout.order?.customer;
+    window._upf.push([
+      'order',
+      {
+        order_id: checkout.order?.id, // required
+        order_name: '#'+checkout.order.id, // required
+        amount: checkout.subtotalPrice.amount, // required
+        currency: checkout.subtotalPrice.currencyCode, // required,
+        items: items,
+        customer: {
+          customer_id: customer.id,
+          first_name: customer.firstName,
+          last_name: customer.lastName,
+          email: customer.email,
+        }
+      }
+    ]);
+  });
+});})(self.webPixelsManager.createShopifyExtend('98271477', 'custom'));
+
+</script>
+
+  <script src="./init-736ee84e-dd83-4efa-9d14-cdb0119e0086.js.download" async=""></script><script id="_upf_sdk" type="text/javascript" src="./app-736ee84e-dd83-4efa-9d14-cdb0119e0086.js.download"></script></head>
+  <body>
+
+</body></html>

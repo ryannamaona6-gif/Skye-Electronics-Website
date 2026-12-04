@@ -1,0 +1,31 @@
+
+    body {
+      background-color: #f8f9fa;
+    }
+    .news-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+    }
+    .news-img {
+      height: 200px;
+      object-fit: cover;
+    }
+    .social-circle-btn {
+      width: 44px;
+      height: 44px;
+      font-size: 1.15rem;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .social-circle-btn:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+  
+
+
+
+
+    

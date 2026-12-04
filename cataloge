@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>skye electronics</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#">Skye electronics</a>
+
+        </div>
+
+
+    </nav>
+    <!-- WELCOME SECTION -->
+    <section class="bg-light text-center p-5" id="home">
+
+        <div class="container">
+
+            <h1 class="text-primary fw-bold">
+                Welcome to skye Electronics website
+            </h1>
+
+            <p class="lead">
+                Quality electronics for less
+            </p>

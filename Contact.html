@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - Skye Electronics</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Skye electronics</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accessories.html">Accessories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="computer.html">Computers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="phones.html">Phones</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="Contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="bg-light text-center p-5">
+        <div class="container">
+            <h1 class="text-primary fw-bold">Contact Us</h1>
+            <p class="lead">Visit our headquarters in Blantyre (Limbe) or any of our branches across Blantyre and Lilongwe.</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTACT SECTION -->
+    <section class="container py-5">
+
+        <!-- NO DELIVERY / IN-STORE PICKUP NOTICE -->
+        <div class="alert alert-warning border-warning shadow-sm mb-5" role="alert">
+            <h5 class="alert-heading fw-bold mb-1">Important Notice: In-Store Pickup &amp; Purchase Only (No Delivery)</h5>
+            <p class="mb-0">
+                Please note that <strong>Skye Electronics does not offer delivery services</strong>. All purchases, inspections, and pickups are completed directly at our physical shops  <strong>Blantyre </strong> and <strong>Lilongwe </strong>.
+            </p>
+        </div>
+
+        <div class="row g-5">
+
+            <!-- LEFT COLUMN: DIRECT CONTACT DETAILS & LOCATIONS -->
+            <div class="col-lg-5">
+                <div class="card bg-primary text-white h-100 shadow-sm p-4">
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="fw-bold mb-3">Get in Touch</h3>
+                        <p class="mb-4">Visit our shops in Blantyre and Lilongwe, give us a call, or send an email to reserve your item before coming in.</p>
+
+                        <p class="mb-2"><i class="bi bi-telephone me-2"></i> <strong>Phone:</strong> +265 986 77 80 68</p>
+                        <p class="mb-4"><i class="bi bi-envelope me-2"></i> <strong>Email:</strong> LETSON@gmail.com</p>
+
+                        <h6 class="text-uppercase fw-bold mt-1 mb-2">Business Hours</h6>
+                        <p class="small mb-1">Monday - Friday: 8:00 AM - 5:30 PM</p>
+                        <p class="small mb-4">Saturday: 9:00 AM 3:00 PM</p>
+
+                        <div class="socials mt-auto pt-3 border-top border-light">
+                            <h6 class="fw-bold mb-2">Follow Us</h6>
+                                    <a href="https://www.facebook.com/Datboii.Wagge" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm m-1">
+            facebook
+        </a>
+<a href="https://www.whatsapp.com/+265986778068" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm m-1">
+            whatsapp
+        <a href="https://www.github.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm m-1">
+            github
+        </a>
+
+        <a href="https://www.linkedin.com/in/ryan-namaona-08704a454/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm m-1">
+            linkedin
+        </a>
+
+        <a href="https://www.tiktok.com/@letson57" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm m-1">
+            tiktok
+        </a>
+
+        <a href="https://x.com/@NamaonaRyan" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm m-1">
+           X
+        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: MESSAGE / INQUIRY FORM -->
+            <div class="col-lg-7">
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label fw-bold">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="emailAddress" class="form-label fw-bold">Email Address</label>
+                                    <input type="email" class="form-control" id="emailAddress" placeholder="name@example.com" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phoneNumber" class="form-label fw-bold">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phoneNumber" placeholder="+265 88 ...">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="branchSelect" class="form-label fw-bold">Shop for Pickup / Visit</label>
+                                    <select class="form-select" id="branchSelect" required>
+                                        <option value="" selected disabled>Choose a shop location...</option>
+                                        <option value="Blantyre - Limbe (HQ)">Blantyre Limbe (Headquarters)</option>
+                                        <option value="Blantyre - City">Blantyre City</option>
+                                        <option value="Lilongwe - Simama">Lilongwe  Simama</option>
+                                        <option value="Lilongwe - Area 49">Lilongwe Area 49</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="paymentMethod" class="form-label fw-bold">Preferred Payment Option</label>
+                                    <select class="form-select" id="paymentMethod" required>
+                                        <option value="" selected disabled>Select payment method...</option>
+                                        <option value="Cash in Shop">Cash (Pay in Shop)</option>
+                                        <option value="TNM Mpamba">TNM Mpamba</option>
+                                        <option value="Airtel Money">Airtel Money</option>
+                                        <option value="Bank Transfer / POS Card">Bank Transfer / Debit Card (POS)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="subject" class="form-label fw-bold">Inquiry Type</label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="" selected disabled>Select a topic...</option>
+                                    <option value="In-Store Order Reservation">Reserve Items for Shop Pickup</option>
+                                    <option value="Stock Check">Check Shop Stock Availability</option>
+                                    <option value="Technical Support">Technical Support and Warranty</option>
+                                    <option value="General">General Question</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="messageText" class="form-label fw-bold">comments / Product List</label>
+                                <textarea class="form-control" id="messageText" rows="4" placeholder="Write the product name, model, or your question here..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SHOP BRANCHES & PAYMENT OPTIONS ROW -->
+        <div class="row g-4 mt-4">
+            <div class="col-12">
+                <h3 class="text-primary fw-bold text-center mb-3">Our Shop Locations &amp; Payment Options</h3>
+            </div>
+
+            <!-- BLANTYRE SHOPS -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Southern Region</span>
+                        <h5 class="card-title fw-bold">Blantyre (BT) Shops</h5>
+                        <p class="card-text mb-2"><strong>Limbe (Headquarters):</strong> Main sales, stock dispatch, and customer support center.</p>
+                        <p class="card-text text-muted mb-0"><strong>Blantyre City:</strong> Convenient city-center retail branch for phones, laptops, and accessories.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LILONGWE SHOPS -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Central Region</span>
+                        <h5 class="card-title fw-bold">Lilongwe (LL) Shops</h5>
+                        <p class="card-text mb-2"><strong>Simama Branch:</strong> Full lineup of smartphones, computers, and accessories.</p>
+                        <p class="card-text text-muted mb-0"><strong>Area 49 Branch:</strong> Neighborhood retail store for quick pickups, accessories, and inquiries.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCEPTED PAYMENT OPTIONS -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-success">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">In-Store Payments</span>
+                        <h5 class="card-title fw-bold">Accepted Payment Options</h5>
+                        <ul class="list-unstyled small mb-0">
+                            <li class="mb-2"><strong>Cash (MWK):</strong> Pay directly at the counter upon inspecting your item.</li>
+                            <li class="mb-2"><strong>Mobile Money:</strong> TNM Mpamba and Airtel Money accepted at all branches.</li>
+                            <li class="mb-0"><strong>Bank / Card:</strong> Direct bank transfer (National Bank / Standard Bank) or POS card swipe in shop.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<p>
+                <strong>Stay updated</strong> with the latest announcements,
+                events and activities.
+            </p>
+
+            <a href="news.html" class="btn btn-outline-primary">
+                news
+            </a>
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center p-3">
+        <p class="mb-0">
+            &copy; skye electronics-LTD. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="min.js"></script>
+</body>
+</html>
