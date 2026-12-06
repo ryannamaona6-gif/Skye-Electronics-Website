@@ -23,8 +23,15 @@
       background-color: rgba(255, 255, 255, 0.15);
       transform: translateY(-2px);
     }
-  
+   login.body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef5ff, #f8f9fa);
+        }
 
+        .login-card {
+            max-width: 440px;
+            width: 100%;
+        }
 
 
 
